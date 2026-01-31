@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Box | Interactive Business Proposal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Palette Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mystery: {
+                            base: '#F9F5F1',      /* Warm Cream Background */
+                            dark: '#1A1A1A',      /* Charcoal Text */
+                            accent: '#D4AF37',    /* Muted Gold */
+                            highlight: '#F4E3E1', /* Soft Rose/Pink */
+                            success: '#4ADE80',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F5F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        .input-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .input-card:focus-within {
+            border-color: #D4AF37;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-mystery-base text-mystery-dark font-sans leading-relaxed selection:bg-mystery-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-mystery-base/95 backdrop-blur-sm border-b border-gray-200 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-3xl">📦</span>
+                    <span class="font-serif font-bold text-xl tracking-wide">Mystery Box</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#team" class="text-gray-600 hover:text-mystery-accent font-medium transition-colors">Team</a>
+                    <a href="#strategy" class="text-gray-600 hover:text-mystery-accent font-medium transition-colors">Strategy</a>
+                    <a href="#financials" class="text-gray-600 hover:text-mystery-accent font-medium transition-colors">Financial Center</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-mystery-highlight text-mystery-dark font-semibold text-sm tracking-wider uppercase shadow-sm">
+                Project Launch: Jan 31, 2026
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-mystery-dark mb-8 leading-tight">
+                Authentic <span class="text-mystery-accent italic">Thrills</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-gray-600 mb-10">
+                A 90-day blueprint for Myanmar's premium unboxing niche.
+            </p>
+        </div>
+        <div class="absolute top-0 left-0 w-64 h-64 bg-mystery-accent opacity-5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    </header>
+
+    <!-- Team Roles Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Core Team Roles</h2>
+                <p class="text-gray-600">Specialized responsibilities to ensure lean operational excellence.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                <!-- Pillar 1 -->
+                <div class="bg-mystery-base p-6 rounded-xl border border-gray-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-10 h-10 rounded-full bg-mystery-highlight flex items-center justify-center text-xl mb-4">🎨</div>
+                    <h3 class="font-bold text-lg mb-1">General Creative</h3>
+                    <p class="text-s text-mystery-accent font-bold uppercase mb-4">Shared Duty</p>
+                    <ul class="space-y-2 text-s text-gray-600">
+                        <li>• Produces TikToks/Reels showcasing the "Aesthetic" of Blind Boxes.</li>
+                        <li>• Hosts Live Unboxing sessions to engage with viewers.</li>
+                        <li>• Branding (Logo, Post designs, Photo shoots).</li>
+                        <li>• Researches market trends and discuss with team for the next batch of inventory.</li>
+                        <li>• Reinvestment & Cash Flow Planning: Determining how much of the Revenue needs to be set aside to buy the next 2-3 cases (Capital) and how much is available as take-home profit.</li>
+                        <li>• Handles customer inquiries and order bookings.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-mystery-base p-6 rounded-xl border border-gray-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-xl mb-4">🚢</div>
+                    <h3 class="font-bold text-lg mb-1">Procurement</h3>
+                    <p class="text-s text-blue-600 font-bold uppercase mb-4">Min Thein Khant</p>
+                    <ul class="space-y-2 text-s text-gray-600">
+                        <li>• Research and connect with authorized wholesalers and distributors in Myanmar. In future China (e.g., via 1688, Taobao) or Thailand.</li>
+                        <li>• Ensure all Blind Boxes are 100% Authentic. This includes checking reviews, business licenses, and factory certifications.</li>
+                        <li>• Negotiate the best possible wholesale prices and shipping terms to maximize the business’s profit margins.</li>
+                        <li>• Negotiate with suppliers for refunds or replacements if items arrive damaged during transit.</li>
+                        <li>• COGS Calculation (Together with Packaging): Calculating the exact “landed cost” of each unit.  Formula: (Purchase Price + Shipping + Taxes + Expenses)/Total Units.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-mystery-base p-6 rounded-xl border border-gray-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-xl mb-4">📦</div>
+                    <h3 class="font-bold text-lg mb-1">Inventory & Ops</h3>
+                    <p class="text-s text-orange-600 font-bold uppercase mb-4">Eaint Hmue Nge Nge Zaw</p>
+                    <ul class="space-y-2 text-s text-gray-600">
+                        <li>• Manages inventory and high-quality "Premium" packaging.</li>
+                        <li>• Coordinates with delivery services.</li>
+                        <li>• Notify the team when stock is low to trigger the next purchase.</li>
+                        <li>• Notify the team when there are damaged goods to negotiate with suppliers.</li>
+                        <li>• Expense Management: Tracking all "Operating Expenses" such as social media ad spend, packaging materials (bubble wrap, stickers), and internet/data costs.</li>
+                        <li>• Order Status Management: Keeping an updated list of "Paid," "Pending," and "Shipped" orders to ensure no customer is missed.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-mystery-base p-6 rounded-xl border border-gray-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl mb-4">💰</div>
+                    <h3 class="font-bold text-lg mb-1">Finance & Reporting</h3>
+                    <p class="text-s text-green-600 font-bold uppercase mb-4">Aye Chan Myint</p>
+                    <ul class="space-y-2 text-s text-gray-600">
+                        <li>• Manages inventory and high-quality "Premium" packaging.</li>
+                        <li>• Coordinates with delivery services.</li>
+                        <li>• Daily Sales Tracking: Maintaining a real-time log of every Blind Box sold, including the specific character/series and quantity.</li>
+                        <li>• Revenue Collection: Managing all incoming payments via KPay, Wave, or Bank Transfers. Ensuring that the payment received matches the order amount.</li>
+                        <li>• Daily Sales Reporting: Summarizing the Total Daily Revenue (Price x Quantity) and reporting it to the team every evening.</li>
+                        <li>• Profit & Loss (P&L) Analysis: Calculating the Gross Profit (Revenue - COGS) and the Net Profit (Gross Profit - Operating Expenses).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Cards -->
+    <section id="strategy" class="py-16 bg-mystery-base border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="text-2xl mb-4">⚖️</div>
+                    <h3 class="font-serif text-xl font-bold mb-3">100% Transparency</h3>
+                    <p class="text-sm text-gray-600">No box weighing, no tampering. We sell the genuine thrill of the chase, building long-term trust.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-mystery-accent">
+                    <div class="text-2xl mb-4">🎥</div>
+                    <h3 class="font-serif text-xl font-bold mb-3">The Live Advantage</h3>
+                    <p class="text-sm text-gray-600">Live sessions create transparency and excitement. It’s an interactive entertainment experience.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="text-2xl mb-4">📈</div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Compounding Capital</h3>
+                    <p class="text-sm text-gray-600">Our reinvestment model scales inventory exponentially. Month 1 profits buy Month 2's growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Command Center -->
+    <section id="financials" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Revenue Engine</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Calculate your target revenue based on granular cost data and retail margins.</p>
+            </div>
+
+            <!-- Revenue Engine (Unified Section) -->
+            <div class="bg-mystery-base p-8 rounded-3xl shadow-sm input-card border border-gray-100">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="text-4xl">⚙️</span>
+                    <div>
+                        <h3 class="font-bold text-2xl">Pricing Calculator</h3>
+                        <p class="text-xs text-gray-500 font-medium uppercase tracking-widest">Set your business parameters</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Item Purchase Price (Batch)</label>
+                            <input type="number" id="rev-base-cost" value="210000" class="w-full p-4 bg-white border border-gray-200 rounded-2xl outline-none focus:border-mystery-accent transition-all" oninput="runFinancialSim()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Landed (Shipping/Tax)</label>
+                            <input type="number" id="rev-landed-cost" value="30000" class="w-full p-4 bg-white border border-gray-200 rounded-2xl outline-none focus:border-mystery-accent transition-all" oninput="runFinancialSim()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Total Units</label>
+                            <input type="number" id="rev-units" value="12" class="w-full p-4 bg-white border border-gray-200 rounded-2xl outline-none focus:border-mystery-accent transition-all" oninput="runFinancialSim()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Pkg/Unit</label>
+                            <input type="number" id="rev-pkg-cost" value="500" class="w-full p-4 bg-white border border-gray-200 rounded-2xl outline-none focus:border-mystery-accent transition-all" oninput="runFinancialSim()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Deli/Unit</label>
+                            <input type="number" id="rev-deli-cost" value="2500" class="w-full p-4 bg-white border border-gray-200 rounded-2xl outline-none focus:border-mystery-accent transition-all" oninput="runFinancialSim()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Target Gross Margin (%)</label>
+                        <input type="range" id="rev-margin-slider" min="5" max="100" value="40" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-mystery-accent" oninput="document.getElementById('rev-margin-val').value = this.value; runFinancialSim()">
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-tight">Standard</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="rev-margin-val" value="40" class="w-12 text-center font-bold text-mystery-accent bg-transparent" oninput="document.getElementById('rev-margin-slider').value = this.value; runFinancialSim()">
+                                <span class="text-mystery-accent font-bold">%</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-tight">Premium High</span>
+                        </div>
+                    </div>
+
+                    <!-- Results Bar -->
+                    <div class="pt-8 border-t border-gray-200 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <span class="text-gray-400 text-[10px] font-bold block uppercase mb-1 tracking-widest">Retail Price/Unit</span>
+                            <div id="disp-target-price" class="text-2xl font-bold text-mystery-dark">0</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                            <span class="text-gray-400 text-[10px] font-bold block uppercase mb-1 tracking-widest">Total Batch Revenue</span>
+                            <div id="disp-total-rev" class="text-2xl font-bold text-mystery-accent">0</div>
+                        </div>
+                        <div class="bg-mystery-accent p-6 rounded-2xl shadow-sm text-white">
+                            <span class="text-white/70 text-[10px] font-bold block uppercase mb-1 tracking-widest">Expected Gross Profit</span>
+                            <div id="disp-gross-profit" class="text-2xl font-bold">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Visualization -->
+            <!-- <div class="mt-16 bg-mystery-base p-8 rounded-3xl border border-gray-100">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+                    <h3 class="font-serif text-2xl font-bold">Scaling Simulation</h3>
+                    <div class="text-xs text-gray-500 bg-white px-4 py-2 rounded-full border border-gray-200">
+                        Based on <strong>100% Reinvestment Model</strong>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-mystery-dark text-white py-16 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <span class="text-4xl mb-6 block">📦</span>
+            <h2 class="font-serif text-2xl font-bold mb-2">The Mystery Box Project</h2>
+            <p class="text-gray-400 text-sm italic mb-10">Authenticity you can trust. Excitement you can feel.</p>
+            <p class="text-gray-600 text-[10px] tracking-widest uppercase">© 2026 Mystery Box Startup Team</p>
+        </div>
+    </footer>
+
+    <script>
+        let growthChart = null;
+
+        function runFinancialSim() {
+            // Inputs
+            const basePurchaseCost = parseFloat(document.getElementById('rev-base-cost').value) || 0;
+            const landedCostBatch = parseFloat(document.getElementById('rev-landed-cost').value) || 0;
+            const units = parseFloat(document.getElementById('rev-units').value) || 1;
+            const pkgPerUnit = parseFloat(document.getElementById('rev-pkg-cost').value) || 0;
+            const deliPerUnit = parseFloat(document.getElementById('rev-deli-cost').value) || 0;
+            const marginPercent = parseFloat(document.getElementById('rev-margin-val').value) || 0;
+            
+            // Calculations
+            const totalBatchLanded = basePurchaseCost + landedCostBatch;
+            const totalPackagingBatch = pkgPerUnit * units;
+            const totalDeliveryBatch = deliPerUnit * units;
+            const totalBatchOpCost = totalBatchLanded + totalPackagingBatch + totalDeliveryBatch;
+            
+            // Revenue Target
+            const totalRevenueTarget = totalBatchOpCost * (1 + (marginPercent / 100));
+            const targetPricePerBox = totalRevenueTarget / units;
+            const grossProfit = totalRevenueTarget - totalBatchOpCost;
+
+            // Display Results
+            document.getElementById('disp-target-price').innerText = Math.round(targetPricePerBox).toLocaleString() + ' MMK';
+            document.getElementById('disp-total-rev').innerText = Math.round(totalRevenueTarget).toLocaleString() + ' MMK';
+            document.getElementById('disp-gross-profit').innerText = Math.round(grossProfit).toLocaleString() + ' MMK';
+            
+            updateGrowthChart(marginPercent);
+        }
+
+        function updateGrowthChart(marginPercent) {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            
+            // Growth calculation based on margin reinvestment
+            const growthFactor = 1 + (marginPercent / 100);
+            const m1 = 1;
+            const m2 = m1 * growthFactor;
+            const m3 = m2 * growthFactor;
+            const dataPoints = [m1, m2, m3]; 
+            
+            if (growthChart) {
+                growthChart.destroy();
+            }
+
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Month 1 (Start)', 'Month 2 (Reinvest)', 'Month 3 (Scale)'],
+                    datasets: [{
+                        label: 'Cases in Stock',
+                        data: dataPoints,
+                        borderColor: '#1A1A1A',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#D4AF37',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1A1A1A',
+                            padding: 12,
+                            titleFont: { family: 'Inter', weight: 'bold' },
+                            callbacks: {
+                                label: (ctx) => ` Stock Capacity: ${ctx.raw.toFixed(1)}x Initial`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: '#f3f4f6' },
+                            title: { display: true, text: 'Inventory Multiplier', font: { size: 10 } }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        window.onload = () => {
+            runFinancialSim();
+        };
+    </script>
+</body>
+</html>
